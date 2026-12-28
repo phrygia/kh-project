@@ -1,4 +1,4 @@
-import Bookworm from './Bookworm'
+import Bookworm from "./Bookworm";
 
 // 검색 전: 책이 꽂히길 기다리는 빈 책장
 function SearchBefore() {
@@ -14,7 +14,7 @@ function SearchBefore() {
       <h2>책장이 텅 비어 있어요</h2>
       <p>읽고 싶은 책을 검색하면 여기에 꽂아 둘게요.</p>
     </section>
-  )
+  );
 }
 
-export default SearchBefore
+export default SearchBefore;

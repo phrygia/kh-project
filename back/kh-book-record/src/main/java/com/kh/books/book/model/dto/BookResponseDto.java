@@ -19,7 +19,6 @@ public class BookResponseDto {
     private String contents;
     private String thumbnail;
     private String datetime;
-    private int price;
     private String url;
     
     public void setDatetime(String datetime) {

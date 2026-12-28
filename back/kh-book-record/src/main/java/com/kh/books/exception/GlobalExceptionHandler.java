@@ -1,5 +1,6 @@
 package com.kh.books.exception;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -17,4 +18,11 @@ public class GlobalExceptionHandler {
 		return ResponseEntity.badRequest().body(new ErrorResponse(400, e.getMessage(), null));
 	}
 	
+	@ExceptionHandler(KakaoApiException.class)
+	public ResponseEntity<ErrorResponse> handleKakaoApi(KakaoApiException e) {
+	    log.error("카카오 API 호출 실패", e);
+	    // 외부 서버 문제
+	    return ResponseEntity.status(HttpStatus.BAD_GATEWAY)
+	                         .body(new ErrorResponse(502, e.getMessage(), null));
+	}
 }

@@ -315,11 +315,9 @@
 .shelf-title { padding: 4px 16px 0; font-family: var(--display); font-size: 18px; line-height: 1.35; }
 .shelf-meta { padding: 0 16px; font-size: 14px; color: var(--ink-soft); }
 
-.pagination { display: flex; justify-content: center; gap: 6px; margin-top: 52px; }
-.pagination button { min-width: 44px; height: 44px; padding: 0 12px; border: 0; border-radius: 14px; background: none; font-family: var(--display); }
-.pagination button:hover:enabled { background: var(--field-deep); }
-.pagination button[aria-current] { background: var(--leaf); }
-.pagination button:disabled { color: #929b87; cursor: default; }
+.more { margin-top: 52px; text-align: center; }
+.more p { margin-bottom: 12px; color: var(--ink-soft); }
+.more .btn { width: min(280px, 100%); min-height: 52px; font-size: 19px; }
 
 /* 검색 전 / 검색 결과 없음 */
 .search-state { text-align: center; }

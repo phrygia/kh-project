@@ -1,18 +1,18 @@
-import { Navigate, Route, Routes } from 'react-router'
-import Layout from './components/Layout'
-import Login from './pages/Login'
-import Signup from './pages/Signup'
-import SignupComplete from './pages/SignupComplete'
-import ProfileEdit from './pages/ProfileEdit'
-import BookSearch from './pages/BookSearch'
-import BookDetail from './pages/BookDetail'
-import MissionList from './pages/MissionList'
-import MissionCreate from './pages/MissionCreate'
-import MissionDetail from './pages/MissionDetail'
-import MissionEdit from './pages/MissionEdit'
-import MissionDelete from './pages/MissionDelete'
-import NotFound from './pages/NotFound'
-import './App.css'
+import { Navigate, Route, Routes } from "react-router";
+import Layout from "./components/Layout";
+import Login from "./pages/member/Login";
+import Signup from "./pages/member/Signup";
+import SignupComplete from "./pages/member/SignupComplete";
+import ProfileEdit from "./pages/member/ProfileEdit";
+import BookSearch from "./pages/book/BookSearch";
+import BookDetail from "./pages/book/BookDetail";
+import MissionList from "./pages/mission/MissionList";
+import MissionCreate from "./pages/mission/MissionCreate";
+import MissionDetail from "./pages/mission/MissionDetail";
+import MissionEdit from "./pages/mission/MissionEdit";
+import MissionDelete from "./pages/mission/MissionDelete";
+import NotFound from "./pages/NotFound";
+import "./App.css";
 
 function App() {
   return (
@@ -28,9 +28,15 @@ function App() {
       <Route element={<Layout />}>
         <Route path="/mypage/edit" element={<ProfileEdit />} />
         <Route path="/books" element={<BookSearch key="results" />} />
-        <Route path="/books/before" element={<BookSearch key="before" view="before" />} />
-        <Route path="/books/empty" element={<BookSearch key="empty" view="empty" />} />
-        <Route path="/books/detail" element={<BookDetail />} />
+        <Route
+          path="/books/before"
+          element={<BookSearch key="before" view="before" />}
+        />
+        <Route
+          path="/books/empty"
+          element={<BookSearch key="empty" view="empty" />}
+        />
+        <Route path="/books/detail/:isbn?" element={<BookDetail />} />
         <Route path="/missions" element={<MissionList />} />
         <Route path="/missions/new" element={<MissionCreate />} />
         <Route path="/missions/detail" element={<MissionDetail />} />
@@ -39,7 +45,7 @@ function App() {
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
-  )
+  );
 }
 
-export default App
+export default App;

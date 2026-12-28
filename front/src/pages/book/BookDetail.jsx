@@ -1,7 +1,7 @@
 import { Link } from 'react-router'
-import BookCover from '../components/BookCover'
-import LevelBadge from '../components/LevelBadge'
-import { books } from '../data/sample'
+import BookCover from '../../components/book/BookCover'
+import LevelBadge from '../../components/LevelBadge'
+import { books } from '../../data/sample'
 
 function BookDetail() {
   const book = books[0]

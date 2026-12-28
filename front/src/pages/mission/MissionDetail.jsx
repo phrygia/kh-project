@@ -1,15 +1,17 @@
-import { Link } from 'react-router'
-import BookCover from '../components/BookCover'
-import LevelBadge from '../components/LevelBadge'
-import WormProgress from '../components/WormProgress'
-import { missions, readingLogs } from '../data/sample'
+import { Link } from "react-router";
+import BookCover from "../../components/book/BookCover";
+import LevelBadge from "../../components/LevelBadge";
+import WormProgress from "../../components/WormProgress";
+import { missions, readingLogs } from "../../data/sample";
 
 function MissionDetail() {
-  const mission = missions[0]
+  const mission = missions[0];
 
   return (
     <>
-      <Link to="/missions" className="back">내 미션으로 돌아가기</Link>
+      <Link to="/missions" className="back">
+        내 미션으로 돌아가기
+      </Link>
       <article className="detail">
         <header className="detail-head">
           <BookCover book={mission.book} />
@@ -21,16 +23,24 @@ function MissionDetail() {
             </p>
             <h1>{mission.title}</h1>
             <p>
-              <Link to="/books/detail" className="link">{mission.book.title}</Link> {mission.book.author}
+              <Link to="/books/detail" className="link">
+                {mission.book.title}
+              </Link>{" "}
+              {mission.book.author}
             </p>
           </div>
         </header>
         <div className="detail-progress">
-          <p className="percent">{mission.percent}<small>%</small></p>
+          <p className="percent">
+            {mission.percent}
+            <small>%</small>
+          </p>
           <div>
             <WormProgress percent={mission.percent} large />
             <p className="pages">
-              <span><strong>{mission.current}쪽</strong> / {mission.target}쪽</span>
+              <span>
+                <strong>{mission.current}쪽</strong> / {mission.target}쪽
+              </span>
               <span>사과까지 60쪽 남았어요</span>
             </p>
           </div>
@@ -49,9 +59,15 @@ function MissionDetail() {
           </div>
           <div className="field">
             <label htmlFor="memo">독서 메모</label>
-            <textarea id="memo" rows="3" placeholder="기억하고 싶은 문장이나 느낌을 적어요" />
+            <textarea
+              id="memo"
+              rows="3"
+              placeholder="기억하고 싶은 문장이나 느낌을 적어요"
+            />
           </div>
-          <button type="button" className="btn btn-primary btn-block">기록하기</button>
+          <button type="button" className="btn btn-primary btn-block">
+            기록하기
+          </button>
         </form>
 
         <section className="logs">
@@ -59,7 +75,9 @@ function MissionDetail() {
           <ol>
             {readingLogs.map((log) => (
               <li key={log.id}>
-                <p className="log-top"><strong>{log.pages}쪽</strong> <span>{log.date}</span></p>
+                <p className="log-top">
+                  <strong>{log.pages}쪽</strong> <span>{log.date}</span>
+                </p>
                 <p>{log.memo}</p>
               </li>
             ))}
@@ -68,11 +86,15 @@ function MissionDetail() {
       </div>
 
       <div className="actions detail-actions">
-        <Link to="/missions/delete" className="btn btn-danger">미션 삭제</Link>
-        <Link to="/missions/edit" className="btn btn-soft">미션 수정</Link>
+        <Link to="/missions/delete" className="btn btn-danger">
+          미션 삭제
+        </Link>
+        <Link to="/missions/edit" className="btn btn-soft">
+          미션 수정
+        </Link>
       </div>
     </>
-  )
+  );
 }
 
-export default MissionDetail
+export default MissionDetail;

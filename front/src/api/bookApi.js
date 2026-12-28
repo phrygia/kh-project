@@ -4,4 +4,5 @@ const api = axios.create({
   baseURL: "http://localhost:8009/api",
 });
 
-export const searchBooks = (query) => api.get("/books", { params: { query } });
+export const searchBooks = (query, page) =>
+  api.get("/books", { params: { query, page } });

@@ -1,7 +1,7 @@
 import { Link, useNavigate } from "react-router";
-import Bookworm from "../components/Bookworm";
+import Bookworm from "../../components/book/Bookworm";
 import { useState } from "react";
-import { checkId, createMember } from "../api/memberApi";
+import { checkId, createMember } from "../../api/memberApi";
 
 function Signup() {
   const [memberId, setMemberId] = useState("");

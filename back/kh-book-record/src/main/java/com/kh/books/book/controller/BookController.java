@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.kh.books.book.model.dto.KakaoBookResponse;
 import com.kh.books.book.model.service.BookService;
 
 import lombok.RequiredArgsConstructor;
@@ -23,8 +24,9 @@ public class BookController {
 	private final BookService bookService;
 	
 	@GetMapping
-	public ResponseEntity<?> searchBooks(@RequestParam(name="query") String bookTitle) {
-		bookService.searchBooks(bookTitle);
-		return ResponseEntity.status(HttpStatus.OK).body(null);
+	public ResponseEntity<KakaoBookResponse> searchBooks(@RequestParam(name="query") String bookTitle,
+										 @RequestParam("page") int page) {
+		KakaoBookResponse response = bookService.searchBooks(bookTitle, page);
+		return ResponseEntity.status(HttpStatus.OK).body(response);
 	}
 }

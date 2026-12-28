@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import BookCover from './BookCover'
+import BookCover from './book/BookCover'
 
 const difficulties = [
   { value: 'EASY', name: '쉬움', goal: '하루 5쪽', exp: 10 },

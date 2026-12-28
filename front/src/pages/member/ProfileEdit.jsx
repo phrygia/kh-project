@@ -1,4 +1,4 @@
-import Bookworm from '../components/Bookworm'
+import Bookworm from '../../components/book/Bookworm'
 
 function ProfileEdit() {
   return (

@@ -4,8 +4,8 @@ spring:
   datasource:
     url: jdbc:oracle:thin:@127.0.0.1:1521/XEPDB1
     driver-class-name: oracle.jdbc.driver.OracleDriver
-    username: HOSPITAL
-    password: oracle
+    username: KH
+    password: kh
 
 server:
   port: 8009
