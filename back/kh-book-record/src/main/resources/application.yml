@@ -4,18 +4,21 @@ spring:
   datasource:
     url: jdbc:oracle:thin:@127.0.0.1:1521/XEPDB1
     driver-class-name: oracle.jdbc.driver.OracleDriver
-    username: KH
-    password: kh
+    username: HOSPITAL
+    password: oracle
 
 server:
-  port: 8000
+  port: 8009
 mybatis:
   configuration:
     jdbc-type-for-null: NULL
     map-underscore-to-camel-case: true
     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
   mapper-locations: classpath*:mapper/**/*.xml
-  type-aliases-package: com.kh.book.**.vo
+  type-aliases-package: com.kh.books.**.vo
 
 jwt:
   secret: u+vHSlEZT3qfmIBU7SSigAsuSKv3Z5WpI12CmfpKg3s=
+
+kakao:
+  rest-api-key: d7e7ea551a9f310c804a115d5eb99f3d

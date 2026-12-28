@@ -1,0 +1,7 @@
+package com.kh.books.exception;
+
+public class DuplicateIdException extends RuntimeException {
+	public DuplicateIdException(String msg) {
+		super(msg);
+	}
+}
