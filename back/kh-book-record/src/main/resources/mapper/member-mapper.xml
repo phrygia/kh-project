@@ -15,6 +15,24 @@
 		   AND 
 		       STATUS = 'N'
 	</select>
+	<!-- 컬럼 순서는 Member 필드 순서와 같게 유지 -->
+	<select id="findByMemberId"
+			parameterType="string"
+	        resultType="com.kh.books.member.model.vo.Member">
+		SELECT 
+			   MEMBER_ID
+			 , MEMBER_PWD
+			 , MEMBER_NAME
+			 , CREATE_DATE
+			 , ROLE
+			 , STATUS
+		  FROM 
+		  	   TB_BOOK_MEMBER 
+		 WHERE 
+		 	   MEMBER_ID = #{memberId}
+		   AND 
+		       STATUS = 'N'
+	</select>
 	<insert id="insertMember">
 		INSERT 
 		  INTO 

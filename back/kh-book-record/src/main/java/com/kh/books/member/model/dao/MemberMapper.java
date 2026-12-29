@@ -9,5 +9,7 @@ public interface MemberMapper {
 
 	int countByMemberId(String memberId);
 
+	Member findByMemberId(String memberId);
+
 	int insertMember(Member member);
 }

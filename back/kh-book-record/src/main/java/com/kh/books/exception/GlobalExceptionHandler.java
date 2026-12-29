@@ -2,6 +2,7 @@ package com.kh.books.exception;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
@@ -16,6 +17,12 @@ public class GlobalExceptionHandler {
 	@ExceptionHandler(DuplicateIdException.class)
 	public ResponseEntity<ErrorResponse> handleDuplicateId(DuplicateIdException e) {
 		return ResponseEntity.badRequest().body(new ErrorResponse(400, e.getMessage(), null));
+	}
+	
+	@ExceptionHandler(AuthenticationException.class)
+	public ResponseEntity<ErrorResponse> handleAuthentication(AuthenticationException e) {
+		return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+							 .body(new ErrorResponse(401, "아이디 또는 비밀번호가 일치하지 않습니다.", null));
 	}
 	
 	@ExceptionHandler(KakaoApiException.class)
