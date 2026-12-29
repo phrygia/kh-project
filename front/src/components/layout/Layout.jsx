@@ -1,8 +1,8 @@
-import { Link, NavLink, Outlet } from 'react-router'
+import { Link, NavLink, Outlet } from "react-router";
 
 function Layout({ guest = false }) {
   return (
-    <div className={guest ? 'page page-guest' : 'page'}>
+    <div className={guest ? "page page-guest" : "page"}>
       <header className="header">
         <div className="header-inner">
           <Link to="/missions" className="logo">
@@ -30,7 +30,7 @@ function Layout({ guest = false }) {
         <Outlet />
       </main>
     </div>
-  )
+  );
 }
 
-export default Layout
+export default Layout;

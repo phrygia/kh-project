@@ -27,8 +27,9 @@ public class AuthService {
 	public LoginResponseDto login(@Valid LoginRequestDto lrd) {
 		// 실패하면 AuthenticationException 발생 => GlobalExceptionHandler에서 401로 응답
 		Authentication auth = authenticationManager.authenticate(
-				new UsernamePasswordAuthenticationToken(lrd.getMemberId(), lrd.getMemberPwd()));
-		
+				new UsernamePasswordAuthenticationToken(lrd.getMemberId(), lrd.getMemberPwd()) // 인증 신청서 (비밀번호 평문)
+		);
+
 		CustomUserDetails user = (CustomUserDetails)auth.getPrincipal();
 		log.info("로그인에 성공한 회원의 아이디 : {}, 이름 : {}" , user.getUsername(), user.getMemberName());
 		
@@ -42,6 +43,4 @@ public class AuthService {
 							   .refreshToken(tokens.get("refreshToken"))
 							   .build();
 	}
-	
-	
 }

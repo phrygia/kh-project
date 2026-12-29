@@ -4,8 +4,8 @@ spring:
   datasource:
     url: jdbc:oracle:thin:@127.0.0.1:1521/XEPDB1
     driver-class-name: oracle.jdbc.driver.OracleDriver
-    username: HOSPITAL
-    password: oracle
+    username: KH
+    password: kh
 
 server:
   port: 8009
@@ -22,5 +22,6 @@ jwt:
 
 kakao:
   rest-api-key: d7e7ea551a9f310c804a115d5eb99f3d
+
 yes24:
   api: yk_live_cc80fc4845e5e963b63b6b1ab84277134a9f40d0648795ed

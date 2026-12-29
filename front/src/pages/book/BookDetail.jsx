@@ -1,33 +1,81 @@
-import { Link } from 'react-router'
-import BookCover from '../../components/book/BookCover'
-import LevelBadge from '../../components/LevelBadge'
-import { books } from '../../data/sample'
+import { Link, useNavigate, useParams } from "react-router";
+import LevelBadge from "../../components/LevelBadge";
+import { useEffect, useState } from "react";
+import { searchBook } from "../../api/bookApi";
 
 function BookDetail() {
-  const book = books[0]
+  const [book, setBook] = useState(null);
+  const [msg, setMsg] = useState("불러오는 중입니다.");
+  const { isbn } = useParams();
+  const navi = useNavigate();
+
+  useEffect(() => {
+    searchBook(isbn)
+      .then((res) => {
+        setBook(res?.data?.items?.[0]);
+      })
+      .catch((err) => {
+        console.error(err);
+        setMsg("잠시 후 다시 시도해주세요.");
+      });
+  }, []);
+
+  if (book === null) {
+    return (
+      <>
+        {/* <Message msg={msg} /> */}
+        <p>
+          목록으로
+          <button onClick={() => navi(-1)}>목록으로</button>
+        </p>
+      </>
+    );
+  }
 
   return (
     <>
-      <Link to="/books" className="back">검색 결과로 돌아가기</Link>
+      <button
+        type="button"
+        className="back"
+        onClick={() => navi(-1)}
+        style={{ backgroundColor: "transparent", border: 0 }}
+      >
+        검색 결과로 돌아가기
+      </button>
       <article className="book">
         <div className="book-stage">
-          <BookCover book={book} size="lg" />
+          <img src={book?.cover} alt={book.title} style={{ rotate: "-4deg" }} />
         </div>
         <div className="book-info">
           <h1>{book.title}</h1>
           <p className="book-author">{book.author} 지음</p>
           <dl className="book-meta">
-            <div><dt>출판사</dt><dd>{book.publisher}</dd></div>
-            <div><dt>출판일</dt><dd>{book.date}</dd></div>
-            <div><dt>ISBN</dt><dd>9791100000001</dd></div>
+            <div>
+              <dt>출판사</dt>
+              <dd>{book.publisher}</dd>
+            </div>
+            <div>
+              <dt>출판일</dt>
+              <dd>{book.publishDate}</dd>
+            </div>
+            <div>
+              <dt>ISBN</dt>
+              <dd>{book.isbn13}</dd>
+            </div>
           </dl>
           <h2>책 소개</h2>
-          <p className="book-desc">
-            골목 끝 작은 서점은 해가 지면 다시 문을 연다. 계산대에 앉은 건 안경 쓴 고양이 한 마리.
-            잠 못 드는 손님에게 꼭 맞는 책을 한 권씩 골라주는 고양이와, 그 밤에 찾아온 사람들의
-            다정한 이야기를 담았다.
+
+          <p
+            className="book-desc"
+            style={{ wordBreak: "keep-all", whiteSpace: "pre-line" }}
+          >
+            {book?.contentDetail?.bookIntroduction
+              ? book.contentDetail.bookIntroduction
+              : "-"}
           </p>
-          <Link to="/missions/new" className="btn btn-primary">이 책으로 미션 만들기</Link>
+          <Link to="/missions/new" className="btn btn-primary">
+            이 책으로 미션 만들기
+          </Link>
         </div>
       </article>
 
@@ -52,7 +100,7 @@ function BookDetail() {
         </ul>
       </section>
     </>
-  )
+  );
 }
 
-export default BookDetail
+export default BookDetail;

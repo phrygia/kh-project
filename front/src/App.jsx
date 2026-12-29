@@ -11,6 +11,7 @@ import MissionCreate from "./pages/mission/MissionCreate";
 import MissionDetail from "./pages/mission/MissionDetail";
 import MissionEdit from "./pages/mission/MissionEdit";
 import MissionDelete from "./pages/mission/MissionDelete";
+import { PrivateRoute } from "./components/common/PrivateRoute";
 import NotFound from "./pages/NotFound";
 import "./App.css";
 
@@ -26,7 +27,10 @@ function App() {
       </Route>
 
       <Route element={<Layout />}>
-        <Route path="/mypage/edit" element={<ProfileEdit />} />
+        <Route element={<PrivateRoute />}>
+          <Route path="/mypage/edit" element={<ProfileEdit />} />
+        </Route>
+
         <Route path="/books" element={<BookSearch key="results" />} />
         <Route
           path="/books/before"

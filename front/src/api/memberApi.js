@@ -1,10 +1,8 @@
-import axios from "axios";
-
-const api = axios.create({
-  baseURL: "http://localhost:8009/api",
-});
+import { api } from "./axios";
 
 export const checkId = (memberId) =>
-  api.get("/members/check-id", { params: { memberId } });
+  api.get("/api/members/check-id", { params: { memberId } });
 
-export const createMember = (member) => api.post("/members", member);
+export const createMember = (member) => api.post("/api/members", member);
+
+export const login = (member) => api.post("/api/auth/login", member);

@@ -6,3 +6,5 @@ const api = axios.create({
 
 export const searchBooks = (query, page) =>
   api.get("/books", { params: { query, page } });
+
+export const searchBook = (isbn) => api.get(`/books/${isbn}`);

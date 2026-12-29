@@ -214,6 +214,7 @@
   color: var(--t, var(--ink));
   overflow: hidden;
 }
+img.cover { object-fit: cover; }
 .cover::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 6%; background: rgb(0 0 0 / 0.13); }
 .cover svg { width: 66cqw; margin-left: 6cqw; }
 .cover-title { padding: 10cqw 6cqw 0 12cqw; font-family: var(--display); font-size: 13cqw; line-height: 1.2; }
